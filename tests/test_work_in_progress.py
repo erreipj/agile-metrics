@@ -18,7 +18,7 @@ def test_calculate_wip_columns():
 
 
 def test_calculate_wip_values():
-    """Vérifie que les valeurs de velocity sont correctes."""
+    """Vérifie que les valeurs de wip sont correctes."""
     df = make_sprint_df()
     result = work_in_progress(df, COLS)
     assert list(result['wip']) == [0, 1, 3]

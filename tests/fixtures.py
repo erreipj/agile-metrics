@@ -16,5 +16,7 @@ def make_sprint_df():
         'issuesNotCompleted': [0, 1, 3],
         'completedIssuesEstimateSum': [10.0, 20.0, 30.0],
         'completedIssuesCount': [8.0, 9.0, 9.0],
-        'totalNumberOfIssues': [10.0, 12.0, 10.0]
+        'totalNumberOfIssues': [10.0, 12.0, 10.0],
+        'completedIssuesCount': [13, 20, 27],
+        'sprintLength':[10, 15, 18]
     })
