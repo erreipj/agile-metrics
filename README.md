@@ -109,7 +109,7 @@ agile-metrics/
 - [x] Throughput
 - [x] Monte Carlo Forecasting
 - [ ] Dockerization
-- [ ] Unit testing
+- [X] Unit testing
 - [ ] Jira API integration
 
 ---
