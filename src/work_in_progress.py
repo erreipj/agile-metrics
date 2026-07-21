@@ -11,7 +11,7 @@ def work_in_progress(df_sprints, cols):
     Calcule le wip.
     """
     wip = df_sprints[[cols['sprint_name'], cols['issues_not_completed']]].copy()
-    wip.columns = ['sprint_name', 'wip']
+    wip.columns = [cols['sprint_name'], 'wip']
     return wip
 
 def avg_work_in_progress(avg_wip):
