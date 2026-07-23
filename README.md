@@ -47,6 +47,31 @@ Data sourced from a public GitHub repository containing real Jira sprint data fr
 
 ---
 
+## Jira API integration
+
+The project supports live data fetching from a Jira Cloud instance via the REST API v3.
+
+Set `datasource: "jira"` in `config.yml` to use live data instead of a local CSV.
+
+Configure your credentials in a `.env` file at the root of the project (never committed):
+JIRA_URL=https://your-instance.atlassian.net
+JIRA_EMAIL=your-email@example.com
+JIRA_API_TOKEN=your-api-token
+
+Generate your API token at: https://id.atlassian.com/manage-profile/security/api-tokens
+
+---
+
+## Fake Jira data
+
+The project allows you to create dumb data in order to import it in your Jira space.
+
+You have the possibility to choose the number of tickets you want to create and their distribution.
+
+The result will be a jira_fake_data.csv in /data
+
+---
+
 ## Configuration
 
 The project uses a `config.yml` file to map column names and file paths to the dataset. This makes the code agnostic to the dataset structure — to use it with a different Jira export, simply update `config.yml` without touching the source code.
@@ -75,6 +100,8 @@ monte_carlo:
 - matplotlib
 - numpy
 - pyyaml
+- requests
+- pytho-dotenv
 
 ---
 
@@ -82,16 +109,30 @@ monte_carlo:
 
 ```
 agile-metrics/
+├── charts/             # Generated visualizations
 ├── data/               # Raw dataset (not versioned)
 ├── src/                # Source code
-│   ├── velocity.py
-│   ├── cycle_time.py
-│   ├── lead_time.py
+│   ├── __init__.py
 │   ├── completion_rate.py
-│   ├── work_in_progress.py
+│   ├── cycle_time.py
+│   ├── generate_fake_jira.py
+│   ├── jira_client.py
+│   ├── lead_time.py
+│   ├── monte_carlo.py
+│   ├── pipeline.py
 │   ├── throughput.py
-│   └── monte_carlo.py
-├── charts/             # Generated visualizations
+│   ├── velocity.py
+│   └── work_in_progress.py
+├── tests/                # Unit tests
+│   ├── __init__.py
+│   ├── fixtures.py
+│   ├── test_completion_rate.py
+│   ├── test_cycle_time.py
+│   ├── test_lead_time.py
+│   ├── test_monte_carlo.py
+│   ├── test_throughput.py
+│   ├── test_velocity.py
+│   └── test_work_in_progress.py
 ├── config.yml          # Dataset configuration
 ├── requirements.txt
 └── README.md
@@ -110,7 +151,7 @@ agile-metrics/
 - [x] Monte Carlo Forecasting
 - [ ] Dockerization
 - [X] Unit testing
-- [ ] Jira API integration
+- [X] Jira API integration
 
 ---
 
