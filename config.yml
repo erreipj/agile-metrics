@@ -1,3 +1,8 @@
+datasource: "csv"  # "csv" ou "jira"
+
+jira:
+  project_key: "SF"
+
 dataset:
   sprints_file: "data/Spring XD Sprints.csv"
   issues_file: "data/Spring XD Issues.csv"

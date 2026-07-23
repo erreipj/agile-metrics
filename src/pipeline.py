@@ -14,6 +14,38 @@ from src.completion_rate import calculate_completion_rate, calculate_average_com
 from src.work_in_progress import work_in_progress, avg_work_in_progress
 from src.throughput import throughput, avg_throughput
 from src.monte_carlo import calculate_monte_carlo, calculate_percentile
+from src.jira_client import get_issues, issues_to_dataframe
+
+
+
+def load_data(config):
+    """
+    Charge les données depuis la source configurée (csv ou jira).
+    Retourne df_sprints et df_issues.
+    """
+    datasource = config.get('datasource', 'csv')
+
+    if datasource == 'jira':
+        print("Source : Jira API")
+        project_key = config['jira']['project_key']
+        issues = get_issues(project_key)
+        df_issues = issues_to_dataframe(issues)
+        df_sprints = None  # Pas de fichier sprints avec l'API Jira
+        return df_sprints, df_issues
+
+    else:
+        print("Source : CSV")
+        cols = config['columns']
+        dataset = config['dataset']
+        df_sprints = pd.read_csv(dataset['sprints_file'])
+        df_issues = pd.read_csv(dataset['issues_file'])
+        df_sprints[cols['sprint_start_date']] = pd.to_datetime(
+            df_sprints[cols['sprint_start_date']], format=cols['date_format']
+        )
+        df_sprints[cols['sprint_complete_date']] = pd.to_datetime(
+            df_sprints[cols['sprint_complete_date']], format=cols['date_format']
+        )
+        return df_sprints, df_issues
 
 
 def create_output_folder():
@@ -37,20 +69,14 @@ def save_chart(fig, folder, filename):
 
 
 def run_pipeline(config):
-    """
-    Orchestrateur principal — exécute tous les calculs et génère le rapport.
-    """
     cols = config['columns']
-    dataset = config['dataset']
     mc_config = config['monte_carlo']
+    datasource = config.get('datasource', 'csv')
 
-    # Création du dossier de sortie
     folder = create_output_folder()
     print(f"Rapport généré dans : {folder}")
 
-    # Chargement des données
-    df_sprints = pd.read_csv(dataset['sprints_file'])
-    df_issues = pd.read_csv(dataset['issues_file'])
+    df_sprints, df_issues = load_data(config)
 
     # Conversion des dates
     df_sprints[cols['sprint_start_date']] = pd.to_datetime(
