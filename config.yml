@@ -4,26 +4,26 @@ jira:
   project_key: "SF"
 
 dataset:
-  sprints_file: "data/Spring XD Sprints.csv"
-  issues_file: "data/Spring XD Issues.csv"
+  issues_file: "data/jira_fake_data.csv"
 
 columns:
-  sprint_id: "sprintId"
-  sprint_name: "sprintName"
-  sprint_start_date: "sprintStartDate"
-  sprint_complete_date: "sprintCompleteDate"
-  completed_points: "completedIssuesEstimateSum"
-  issue_sprint: "sprint"
-  issue_status: "status"
+  issue_key: "Issue key"
+  summary: "Summary"
+  issue_type: "Issue Type"
+  status: "Status"
+  created: "Created"
+  resolved: "Resolved"
+  story_points: "story_points"
+  sprint: "Sprint"
   status_done_value: "Done"
-  date_format: "%d-%b-%y"
-  completed_issues_count: "completedIssuesCount"
-  total_issues_count: "totalNumberOfIssues"
-  issues_not_completed: "issuesNotCompletedInCurrentSprint"
-  sprint_length: "SprintLength"
-# Individual ticket dates — leave empty if not available in dataset
-  ticket_created_date: ""
-  ticket_resolved_date: ""
+  date_format: "%Y-%m-%dT%H:%M:%S.%f%z"
+  # Cycle Time — requires Jira transition fields with a plugin (optional)
+  in_progress_date: ""
+  done_date: ""
+
+sprint:
+  sprint_length_days: 14
+
 monte_carlo:
   backlog_size: 50
   simulations: 10000

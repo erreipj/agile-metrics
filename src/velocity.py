@@ -8,19 +8,21 @@ def load_config(config_path='config.yml'):
         return yaml.safe_load(f)
 
 
-def calculate_velocity(df_sprints, cols):
+def calculate_velocity(df_issues, cols):
     """
     Calcule la velocity par sprint.
-    Retourne un DataFrame avec sprint_id, sprint_name et velocity.
+    Velocity = somme des story points des tickets Done par sprint.
+    Retourne un DataFrame avec sprint et velocity.
     """
-    velocity = df_sprints[[cols['sprint_id'], cols['sprint_name'], cols['completed_points']]].copy()
-    velocity.columns = ['sprint_id', 'sprint_name', 'velocity']
+    df_done = df_issues[df_issues[cols['status']] == cols['status_done_value']]
+    velocity = df_done.groupby(cols['sprint'])[cols['story_points']].sum().reset_index()
+    velocity.columns = ['sprint', 'velocity']
     return velocity
 
 
 def calculate_average_velocity(velocity_df):
     """
-    Calcule la velocity moyenne à partir du DataFrame de velocity.
+    Calcule la velocity moyenne.
     """
     return velocity_df['velocity'].mean()
 
@@ -30,9 +32,9 @@ def plot_velocity(velocity_df, avg_velocity):
     Génère et sauvegarde le graphique de velocity.
     """
     fig, ax = plt.subplots(figsize=(12, 6))
-    ax.bar(velocity_df['sprint_name'], velocity_df['velocity'], color='steelblue')
+    ax.bar(velocity_df['sprint'], velocity_df['velocity'], color='steelblue')
     ax.axhline(y=avg_velocity, color='red', linestyle='--', label=f'Moyenne : {avg_velocity:.1f} pts')
-    ax.set_title('Velocity par sprint — Spring XD', fontsize=14)
+    ax.set_title('Velocity par sprint', fontsize=14)
     ax.set_xlabel('Sprint')
     ax.set_ylabel('Story Points livrés')
     ax.legend()
@@ -48,9 +50,9 @@ if __name__ == "__main__":
     cols = config['columns']
     dataset = config['dataset']
 
-    df_sprints = pd.read_csv(dataset['sprints_file'])
+    df_issues = pd.read_csv(dataset['issues_file'])
 
-    velocity = calculate_velocity(df_sprints, cols)
+    velocity = calculate_velocity(df_issues, cols)
     avg_velocity = calculate_average_velocity(velocity)
 
     print("=== VELOCITY PAR SPRINT ===")
