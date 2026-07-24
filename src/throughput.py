@@ -7,12 +7,21 @@ def load_config(config_path='config.yml'):
         return yaml.safe_load(f)
     
     
-def throughput(df_sprints, cols):
-   df_sprints['throughput'] = (
-    df_sprints[cols['completed_issues_count']] / df_sprints[cols['sprint_length']] * 7
-).round(1)
-   throughput = df_sprints[[cols['sprint_name'], 'throughput']].dropna()
-   return throughput
+def calculate_throughput(df_issues, cols, sprint_config):
+    """
+    Calcule le throughput par sprint.
+    Throughput = tickets Done par sprint / durée du sprint en semaines.
+    Retourne un DataFrame avec sprint et throughput.
+    """
+    sprint_length_days = sprint_config['sprint_length_days']
+
+    done = df_issues[df_issues[cols['status']] == cols['status_done_value']]\
+        .groupby(cols['sprint']).size().reset_index(name='tickets_done')
+
+    done['throughput'] = (done['tickets_done'] / sprint_length_days * 7).round(1)
+    done = done[[cols['sprint'], 'throughput']]
+    done.columns = ['sprint', 'throughput']
+    return done
    
     
 def avg_throughput(df):
@@ -20,7 +29,7 @@ def avg_throughput(df):
 
 def plot_throughput(cols, avg_throughput, throughput):
     fig, ax = plt.subplots(figsize=(12, 6))
-    ax.bar(throughput[cols['sprint_name']], throughput['throughput'], color='steelblue')
+    ax.bar(throughput['sprint'], throughput['throughput'], color='steelblue')
     ax.axhline(y=avg_throughput, color='red', linestyle='--', label=f'Moyenne : {avg_throughput:.1f} tickets/semaine')
     ax.set_title('Throughput par sprint', fontsize=14)
     ax.set_xlabel('Sprint')
@@ -35,11 +44,12 @@ def plot_throughput(cols, avg_throughput, throughput):
 if __name__ == "__main__":
     config = load_config()
     cols = config['columns']
-    dataset = config['dataset']    
+    dataset = config['dataset']
+    sprint_config = config['sprint']    
 
     # Chargement des données
-    df_sprints = pd.read_csv(dataset['sprints_file'])
-    df_throughput = throughput(df_sprints, cols)
+    df_issues = pd.read_csv(dataset['issues_file'])
+    df_throughput = calculate_throughput(df_issues, cols, sprint_config)
     avg = avg_throughput(df_throughput)
 
     print("=== THROUGHPUT PAR SPRINT ===")
