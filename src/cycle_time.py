@@ -6,17 +6,26 @@ def load_config(config_path='config.yml'):
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
 
-def calculate_cycle_time(df_sprints, cols):
+def calculate_cycle_time(df_issues, cols):
     """
     Calcule le cycle time par sprint.
     Retourne un DataFrame avec sprint_id, sprint_name et cycle_time.
     """
-    df_sprints['cycle_time'] = (
-    df_sprints[cols['sprint_complete_date']] - df_sprints[cols['sprint_start_date']]
-).dt.days
-    # Suppression des sprints sans date de complétion
-    cycle_time = df_sprints[[cols['sprint_id'], cols['sprint_name'], 'cycle_time']].dropna()
-    return cycle_time
+    if cols.get('in_progress_date'):
+        df = df_issues.copy()
+        df[cols['in_progress_date']] = pd.to_datetime(df[cols['in_progress_date']], format='mixed', dayfirst=True)
+        df[cols['resolved']] = pd.to_datetime(df[cols['resolved']], format='mixed', dayfirst=True)
+        df['cycle_time'] = (
+            df[cols['resolved']] - df[cols['in_progress_date']]
+        ).dt.days
+        df_done = df[df[cols['status']] == cols['status_done_value']]
+        cycle_time_by_sprint = df_done.groupby(cols['sprint'])['cycle_time'].mean().reset_index()
+        cycle_time_by_sprint.columns = ['sprint', 'cycle_time']
+        return cycle_time_by_sprint
+    else :
+        print("Cycle Time non calculable : in_progress_date non configuré.")
+        return None
+
 
 def calculate_average_cycle_time(cycle_time):
     """
@@ -25,9 +34,9 @@ def calculate_average_cycle_time(cycle_time):
     avg_cycle_time = cycle_time['cycle_time'].mean()
     return avg_cycle_time
 
-def vizualize_cycle_time(cycle_time, avg_cycle_time, cols):
+def vizualize_cycle_time(cycle_time, avg_cycle_time):
     fig, ax = plt.subplots(figsize=(12, 6))
-    ax.bar(cycle_time[cols['sprint_name']], cycle_time['cycle_time'], color='darkorange')
+    ax.bar(cycle_time['sprint'], cycle_time['cycle_time'], color='darkorange')
     ax.axhline(y=avg_cycle_time, color='red', linestyle='--', label=f'Moyenne : {avg_cycle_time:.1f} jours')
     ax.set_title('Cycle Time par sprint', fontsize=14)
     ax.set_xlabel('Sprint')
@@ -42,29 +51,15 @@ if __name__ == "__main__":
     config = load_config()
     cols = config['columns']
     dataset = config['dataset']
-    
-    # Chargement des données
-    df_sprints = pd.read_csv(dataset['sprints_file'])
 
-    # Conversion des dates
-    df_sprints[cols['sprint_start_date']] = pd.to_datetime(
-        df_sprints[cols['sprint_start_date']], 
-        format=cols['date_format']
-    )
-    df_sprints[cols['sprint_complete_date']] = pd.to_datetime(
-        df_sprints[cols['sprint_complete_date']], 
-        format=cols['date_format']
-    )
+    df_issues = pd.read_csv(dataset['issues_file'])
 
-    cycle_time = calculate_cycle_time(df_sprints, cols)
-    avg_cycle_time = calculate_average_cycle_time(cycle_time)
+    cycle_time = calculate_cycle_time(df_issues, cols)
 
-    print("=== CYCLE TIME PAR SPRINT ===")
-    print(cycle_time)
-    print(f"\nCycle Time moyen : {avg_cycle_time:.1f} jours")
-
-    vizualize_cycle_time(cycle_time, avg_cycle_time, cols)
-
-    print("\nGraphique sauvegardé dans charts/cycle_time.png")
-
-
+    if cycle_time is not None:
+        avg_cycle_time = calculate_average_cycle_time(cycle_time)
+        print("=== CYCLE TIME PAR SPRINT ===")
+        print(cycle_time)
+        print(f"\nCycle Time moyen : {avg_cycle_time:.1f} jours")
+        vizualize_cycle_time(cycle_time, avg_cycle_time)
+        print("\nGraphique sauvegardé dans charts/cycle_time.png")

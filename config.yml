@@ -19,7 +19,6 @@ columns:
   date_format: "%Y-%m-%dT%H:%M:%S.%f%z"
   # Cycle Time — requires Jira transition fields with a plugin (optional)
   in_progress_date: ""
-  done_date: ""
 
 sprint:
   sprint_length_days: 14
