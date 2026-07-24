@@ -7,9 +7,15 @@ def load_config(config_path='config.yml'):
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
 
-def calculate_monte_carlo(df_sprints, cols, mc_config):
-    # Historique du throughput (tickets livrés par sprint)
-    throughput_history = df_sprints[cols['completed_issues_count']].dropna().values
+from src.throughput import calculate_throughput
+
+def calculate_monte_carlo(df_issues, cols, mc_config, sprint_config):
+    """
+    Simulation Monte Carlo basée sur le throughput historique.
+    """
+    # Calcul du throughput historique depuis df_issues
+    df_throughput = calculate_throughput(df_issues, cols, sprint_config)
+    throughput_history = df_throughput['throughput'].dropna().values
 
     # Paramètres de la simulation
     backlog_size = mc_config['backlog_size']
@@ -24,7 +30,6 @@ def calculate_monte_carlo(df_sprints, cols, mc_config):
         delivered = 0
         sprints = 0
         while delivered < backlog_size:
-            # On tire aléatoirement un throughput depuis l'historique
             delivered += np.random.choice(throughput_history)
             sprints += 1
         sprints_needed.append(sprints)
@@ -59,10 +64,12 @@ if __name__ == "__main__":
     cols = config['columns']
     dataset = config['dataset']
     mc_config = config['monte_carlo']
+    sprint_config = config['sprint']    
 
-    df_sprints = pd.read_csv(dataset['sprints_file'])
 
-    result_monte_carlo = calculate_monte_carlo(df_sprints, cols, mc_config)
+    df_issues = pd.read_csv(dataset['issues_file'])
+
+    result_monte_carlo = calculate_monte_carlo(df_issues, cols, mc_config, sprint_config)
     result_percentile = calculate_percentile(result_monte_carlo)
 
     backlog_size = mc_config['backlog_size']
