@@ -41,9 +41,15 @@ Returns delivery forecasts at 50%, 85%, and 95% confidence levels.
 
 ## Dataset
 
-Data sourced from a public GitHub repository containing real Jira sprint data from 4 open source projects (Spring XD, Meso, Aurora, UserGrid): [AgileScrumSprintVelocityDataSet](https://github.com/RandulaKoralage/AgileScrumSprintVelocityDataSet).
+The project works from a single issues file — one row per ticket — compatible with both a Jira CSV export and the Jira REST API v3.
 
-> **Dataset limitations:** This dataset does not include individual ticket creation dates. As a result, Lead Time and Cycle Time are both approximated from sprint duration (start date to complete date). In a real Jira export, Lead Time would be calculated from ticket creation date to delivery date, and Cycle Time from the moment work starts on a ticket. The `lead_time.py` script supports both calculation modes — exact and approximate — depending on column availability in `config.yml`.
+A fake data generator script (`src/generate_fake_jira.py`) is provided to create a realistic dataset that can be imported into a Jira instance for testing purposes.
+
+You have the possibility to choose the number of tickets you want to create and their distribution.
+
+The result will be a jira_fake_data.csv in /data
+
+> **Cycle Time limitation:** Cycle Time calculation requires ticket-level transition dates (e.g. when a ticket moved to "In Progress"). These are only available via Jira plugins that expose transition timestamps as custom fields. If `in_progress_date` is left empty in `config.yml`, Cycle Time will not be calculated and a message will be displayed. Lead Time is always available as it relies on `Created` and `Resolved` dates, which are standard Jira fields.
 
 ---
 
@@ -62,34 +68,34 @@ Generate your API token at: https://id.atlassian.com/manage-profile/security/api
 
 ---
 
-## Fake Jira data
-
-The project allows you to create dumb data in order to import it in your Jira space.
-
-You have the possibility to choose the number of tickets you want to create and their distribution.
-
-The result will be a jira_fake_data.csv in /data
-
----
-
 ## Configuration
 
 The project uses a `config.yml` file to map column names and file paths to the dataset. This makes the code agnostic to the dataset structure — to use it with a different Jira export, simply update `config.yml` without touching the source code.
 
 ```yaml
+datasource: "csv"  # "csv" or "jira"
+
+jira:
+  project_key: "SF"
+
 dataset:
-  sprints_file: "data/Spring XD Sprints.csv"
-  issues_file: "data/Spring XD Issues.csv"
+  issues_file: "data/jira_fake_data.csv"
 
 columns:
-  sprint_id: "sprintId"
-  sprint_name: "sprintName"
-  ...
+  status: "Status"
+  sprint: "Sprint"
+  story_points: "story_points"
+  # ... see config.yml for full list
+
+sprint:
+  sprint_length_days: 14
 
 monte_carlo:
   backlog_size: 50
   simulations: 10000
 ```
+
+The `columns` section maps generic key names used in the code to the actual column names in your dataset. To plug in a different data source, update the values without touching the source code.
 
 ---
 
@@ -111,6 +117,7 @@ monte_carlo:
 agile-metrics/
 ├── charts/             # Generated visualizations
 ├── data/               # Raw dataset (not versioned)
+├── reports/            # (not versioned)
 ├── src/                # Source code
 │   ├── __init__.py
 │   ├── completion_rate.py
