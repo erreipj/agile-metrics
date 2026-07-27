@@ -86,14 +86,13 @@ def issues_to_dataframe(issues):
             sprint_name = sprint_field[0].get('name')
 
         rows.append({
-            'issue_key': issue['key'],
+            'Issue_key': issue['key'], #Not used for now
             'summary': fields.get('summary'),
-            'issue_type': fields['issuetype']['name'],
-            'status': fields['status']['name'],
-            'created': fields.get('created'),
-            'resolved': fields.get('resolutiondate'),
+            'Status': fields['status']['name'],
+            'Created': fields.get('created'),
+            'Resolved': fields.get('resolutiondate'),
             'story_points': fields.get('customfield_10016'),
-            'sprint': sprint_name,
+            'Sprint': sprint_name,
         })
 
     return pd.DataFrame(rows)

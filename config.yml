@@ -1,4 +1,4 @@
-datasource: "csv"  # "csv" ou "jira"
+datasource: "jira"  # "csv" ou "jira"
 
 jira:
   project_key: "SF"
@@ -7,9 +7,8 @@ dataset:
   issues_file: "data/jira_fake_data.csv"
 
 columns:
-  issue_key: "Issue key"
+  issue_key: "Issue_key"
   summary: "Summary"
-  issue_type: "Issue Type"
   status: "Status"
   created: "Created"
   resolved: "Resolved"
