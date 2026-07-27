@@ -10,9 +10,9 @@ def load_config(config_path='config.yml'):
 
 def calculate_velocity(df_issues, cols):
     """
-    Calcule la velocity par sprint.
-    Velocity = somme des story points des tickets Done par sprint.
-    Retourne un DataFrame avec sprint et velocity.
+    Calculate velocity per sprint
+    Velocity = Sum of the story points of the done tickets per sprint
+    Return a dataframe with two columns sprint and velocity
     """
     df_done = df_issues[df_issues[cols['status']] == cols['status_done_value']]
     velocity = df_done.groupby(cols['sprint'])[cols['story_points']].sum().reset_index()
@@ -22,15 +22,12 @@ def calculate_velocity(df_issues, cols):
 
 def calculate_average_velocity(velocity_df):
     """
-    Calcule la velocity moyenne.
+    Calculate average velocity from the values returned by calculate_velocity
     """
     return velocity_df['velocity'].mean()
 
 
 def plot_velocity(velocity_df, avg_velocity):
-    """
-    Génère et sauvegarde le graphique de velocity.
-    """
     fig, ax = plt.subplots(figsize=(12, 6))
     ax.bar(velocity_df['sprint'], velocity_df['velocity'], color='steelblue')
     ax.axhline(y=avg_velocity, color='red', linestyle='--', label=f'Moyenne : {avg_velocity:.1f} pts')

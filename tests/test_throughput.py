@@ -15,14 +15,14 @@ SPRINT_CONFIG = {
 
 
 def test_calculate_throughput_columns():
-    """Vérifie que le DataFrame retourné a les bonnes colonnes."""
+    """Check that the dataframe has the right columns"""
     df = make_issues_df()
     result = calculate_throughput(df, COLS, SPRINT_CONFIG)
     assert list(result.columns) == ['sprint', 'throughput']
 
 
 def test_calculate_throughput_values():
-    """Vérifie que les valeurs de throughput sont correctes."""
+    """Check that the dataframe has the right values"""
     df = make_issues_df()
     result = calculate_throughput(df, COLS, SPRINT_CONFIG)
     # Sprint 0 : 3 tickets Done / 14 jours * 7 = 1.5 tickets/semaine
@@ -31,14 +31,14 @@ def test_calculate_throughput_values():
 
 
 def test_calculate_throughput_row_count():
-    """Vérifie que le nombre de lignes correspond au nombre de sprints."""
+    """Check that the number of rows matches the number of sprints"""
     df = make_issues_df()
     result = calculate_throughput(df, COLS, SPRINT_CONFIG)
     assert len(result) == 2
 
 
 def test_calculate_throughput_only_done():
-    """Vérifie que seuls les tickets Done sont comptés."""
+    """Check that only done tickets are taken into account"""
     df = make_issues_df()
     result = calculate_throughput(df, COLS, SPRINT_CONFIG)
     # Sprint 0 : 3 Done = 1.5/semaine
@@ -51,7 +51,7 @@ def test_calculate_throughput_only_done():
 
 
 def test_calculate_average_throughput():
-    """Vérifie que la moyenne est correcte."""
+    """Check that the average value is correct"""
     df = make_issues_df()
     df_throughput = calculate_throughput(df, COLS, SPRINT_CONFIG)
     avg = avg_throughput(df_throughput)
@@ -59,7 +59,7 @@ def test_calculate_average_throughput():
 
 
 def test_calculate_throughput_empty_df():
-    """Vérifie le comportement avec un DataFrame vide."""
+    """Check behavior with empty data"""
     df = pd.DataFrame({
         'Status': [],
         'Sprint': [],

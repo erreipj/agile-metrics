@@ -8,7 +8,7 @@ def load_config(config_path='config.yml'):
 
 def work_in_progress(df_issues, cols):
     """
-    Calcule le wip.
+    Calculate wip.
     """
     wip = df_issues[df_issues[cols['status']] != cols['status_done_value']]\
     .groupby(cols['sprint']).size().reset_index(name='tickets_not_done')
@@ -17,14 +17,11 @@ def work_in_progress(df_issues, cols):
 
 def avg_work_in_progress(avg_wip):
     """
-    Calcule le wip moyen.                                                                                                                                                                                                           
+    Calculate average wip                                                                                                                                                                                                           
     """
     return avg_wip['wip'].mean()
 
 def plot_work_in_progress(wip, avg_wip):
-    """
-    Génère et sauvegarde le graphique du wip.
-    """
     fig, ax = plt.subplots(figsize=(12, 6))
     ax.bar(wip['sprint'], wip['wip'], color='tomato')
     ax.axhline(y=avg_wip, color='red', linestyle='--', label=f'Moyenne : {avg_wip:.1f} tickets')

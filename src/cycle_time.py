@@ -8,8 +8,8 @@ def load_config(config_path='config.yml'):
 
 def calculate_cycle_time(df_issues, cols):
     """
-    Calcule le cycle time par sprint.
-    Retourne un DataFrame avec sprint_id, sprint_name et cycle_time.
+    Calculate cycle time per sprint
+    Return a dataframe with 2 columns: sprint and cycle time
     """
     if cols.get('in_progress_date'):
         df = df_issues.copy()
@@ -29,7 +29,7 @@ def calculate_cycle_time(df_issues, cols):
 
 def calculate_average_cycle_time(cycle_time):
     """
-    Calcule le cycle time moyen à partir du DataFrame de cycle time.
+    Calculate average cycle time from the cycle time dataframe
     """
     avg_cycle_time = cycle_time['cycle_time'].mean()
     return avg_cycle_time

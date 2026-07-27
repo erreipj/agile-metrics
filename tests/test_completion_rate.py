@@ -11,14 +11,14 @@ COLS = {
 
 
 def test_calculate_completion_rate_columns():
-    """Vérifie que le DataFrame retourné a les bonnes colonnes."""
+    """Check that the dataframe has the right columns"""
     df = make_issues_df()
     result = calculate_completion_rate(df, COLS)
     assert list(result.columns) == ['sprint', 'completion_rate']
 
 
 def test_calculate_completion_rate_values():
-    """Vérifie que les valeurs de completion_rate sont correctes."""
+    """Check that the values are correct"""
     df = make_issues_df()
     result = calculate_completion_rate(df, COLS)
     # Sprint 0 : 3 Done sur 3 total = 100%
@@ -27,14 +27,14 @@ def test_calculate_completion_rate_values():
 
 
 def test_calculate_completion_rate_row_count():
-    """Vérifie que le nombre de lignes correspond au nombre de sprints."""
+    """Check that the number of rows matches the number of sprint"""
     df = make_issues_df()
     result = calculate_completion_rate(df, COLS)
     assert len(result) == 2
 
 
 def test_calculate_completion_rate_only_done():
-    """Vérifie que seuls les tickets Done sont comptés au numérateur."""
+    """Check that only done ticket are taken into account in the numerator"""
     df = make_issues_df()
     result = calculate_completion_rate(df, COLS)
     # Sprint 1 a 2 tickets non Done (In Progress + Testing)
@@ -43,7 +43,7 @@ def test_calculate_completion_rate_only_done():
 
 
 def test_calculate_completion_rate_perfect_sprint():
-    """Vérifie le cas d'un sprint complété à 100%."""
+    """Check the case of a 100% done sprint"""
     df = make_issues_df()
     result = calculate_completion_rate(df, COLS)
     sprint0 = result[result['sprint'] == 'SCRUM Sprint 0']['completion_rate'].values[0]
@@ -51,7 +51,7 @@ def test_calculate_completion_rate_perfect_sprint():
 
 
 def test_calculate_average_completion_rate():
-    """Vérifie que la moyenne est correcte."""
+    """Check that the average is correct"""
     df = make_issues_df()
     completion = calculate_completion_rate(df, COLS)
     avg = calculate_average_completion_rate(completion)
@@ -59,7 +59,7 @@ def test_calculate_average_completion_rate():
 
 
 def test_calculate_completion_rate_empty_df():
-    """Vérifie le comportement avec un DataFrame vide."""
+    """Check the behavior with no data"""
     df = pd.DataFrame({
         'Status': [],
         'Sprint': [],

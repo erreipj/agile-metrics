@@ -13,14 +13,14 @@ COLS = {
 
 
 def test_calculate_lead_time_columns():
-    """Vérifie que le DataFrame retourné a les bonnes colonnes."""
+    """Check that the dataframe has the right columns"""
     df = make_issues_df()
     result = calculate_lead_time_exact(df, COLS)
     assert list(result.columns) == ['sprint', 'lead_time']
 
 
 def test_calculate_lead_time_values():
-    """Vérifie que les valeurs de lead_time sont correctes."""
+    """Check that the dataframe has the right values"""
     df = make_issues_df()
     result = calculate_lead_time_exact(df, COLS)
     # Sprint 0 : moyenne de (20 + 20 + 20) jours = 20.0
@@ -29,14 +29,14 @@ def test_calculate_lead_time_values():
 
 
 def test_calculate_lead_time_row_count():
-    """Vérifie que le nombre de lignes correspond aux sprints ayant des tickets Done."""
+    """Check that the number of rows matches the number of sprint with done tickets"""
     df = make_issues_df()
     result = calculate_lead_time_exact(df, COLS)
     assert len(result) == 2
 
 
 def test_calculate_lead_time_only_done():
-    """Vérifie que seuls les tickets Done sont pris en compte."""
+    """Check that only done tickets are taken into account"""
     df = make_issues_df()
     result = calculate_lead_time_exact(df, COLS)
     # SF-4 (In Progress) et SF-5 (Testing) ne doivent pas apparaître
@@ -44,7 +44,7 @@ def test_calculate_lead_time_only_done():
 
 
 def test_calculate_average_lead_time():
-    """Vérifie que la moyenne globale est correcte."""
+    """Check the average value"""
     df = make_issues_df()
     lead_time = calculate_lead_time_exact(df, COLS)
     avg = calculate_average_lead_time(lead_time)
@@ -52,7 +52,7 @@ def test_calculate_average_lead_time():
 
 
 def test_calculate_lead_time_empty_df():
-    """Vérifie le comportement avec un DataFrame vide."""
+    """Check behavior with empty data"""
     df = pd.DataFrame({
         'Status': [],
         'Sprint': [],

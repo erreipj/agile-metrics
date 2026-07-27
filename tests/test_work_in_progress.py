@@ -11,14 +11,14 @@ COLS = {
 
 
 def test_calculate_wip_columns():
-    """Vérifie que le DataFrame retourné a les bonnes colonnes."""
+    """Check that the dataframe has the right columns"""
     df = make_issues_df()
     result = work_in_progress(df, COLS)
     assert list(result.columns) == ['sprint', 'wip']
 
 
 def test_calculate_wip_values():
-    """Vérifie que les valeurs de WIP sont correctes."""
+    """Check that the dataframe has the right values"""
     df = make_issues_df()
     result = work_in_progress(df, COLS)
     # Sprint 0 : 0 tickets non Done
@@ -27,14 +27,14 @@ def test_calculate_wip_values():
 
 
 def test_calculate_wip_row_count():
-    """Vérifie que le nombre de lignes correspond aux sprints ayant du WIP."""
+    """Check that the number of rows match the number of sprint with tickets undone"""
     df = make_issues_df()
     result = work_in_progress(df, COLS)
     assert len(result) == 1
 
 
 def test_calculate_wip_excludes_done():
-    """Vérifie que les tickets Done ne sont pas comptés."""
+    """Check that only done tickets are counted"""
     df = make_issues_df()
     result = work_in_progress(df, COLS)
     # Sprint 1 a 2 tickets non Done
@@ -43,7 +43,7 @@ def test_calculate_wip_excludes_done():
 
 
 def test_calculate_average_wip():
-    """Vérifie que la moyenne est correcte."""
+    """Check the average value"""
     df = make_issues_df()
     wip = work_in_progress(df, COLS)
     avg = avg_work_in_progress(wip)
@@ -51,7 +51,7 @@ def test_calculate_average_wip():
 
 
 def test_calculate_wip_empty_df():
-    """Vérifie le comportement avec un DataFrame vide."""
+    """Check behavior with empty data"""
     df = pd.DataFrame({
         'Status': [],
         'Sprint': [],

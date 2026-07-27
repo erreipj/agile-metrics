@@ -12,14 +12,14 @@ COLS = {
 
 
 def test_calculate_velocity_columns():
-    """Vérifie que le DataFrame retourné a les bonnes colonnes."""
+    """Check that the dataframe has the right columns"""
     df = make_issues_df()
     result = calculate_velocity(df, COLS)
     assert list(result.columns) == ['sprint', 'velocity']
 
 
 def test_calculate_velocity_values():
-    """Vérifie que les valeurs de velocity sont correctes."""
+    """Check that the dataframe has the right values"""
     df = make_issues_df()
     result = calculate_velocity(df, COLS)
     # Sprint 0 : SF-1 (3pts) + SF-2 (5pts) + SF-3 (2pts) = 10pts
@@ -28,14 +28,14 @@ def test_calculate_velocity_values():
 
 
 def test_calculate_velocity_row_count():
-    """Vérifie que le nombre de lignes correspond au nombre de sprints."""
+    """Check that the number of rows matche the number of sprints"""
     df = make_issues_df()
     result = calculate_velocity(df, COLS)
     assert len(result) == 2
 
 
 def test_calculate_velocity_only_done():
-    """Vérifie que seuls les tickets Done sont comptés."""
+    """Check that only done tickets are counted"""
     df = make_issues_df()
     result = calculate_velocity(df, COLS)
     # SF-4 (In Progress) et SF-5 (Testing) ne doivent pas être comptés
@@ -44,7 +44,7 @@ def test_calculate_velocity_only_done():
 
 
 def test_calculate_average_velocity():
-    """Vérifie que la moyenne est correcte."""
+    """Check the average value"""
     df = make_issues_df()
     velocity = calculate_velocity(df, COLS)
     avg = calculate_average_velocity(velocity)
@@ -52,7 +52,7 @@ def test_calculate_average_velocity():
 
 
 def test_calculate_velocity_empty_df():
-    """Vérifie le comportement avec un DataFrame vide."""
+    """Check behavior with empty dataframe"""
     df = pd.DataFrame({
         'Status': [],
         'Sprint': [],

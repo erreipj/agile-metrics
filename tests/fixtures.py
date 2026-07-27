@@ -4,8 +4,8 @@ import pandas as pd
 
 def make_issues_df():
     """
-    Crée un DataFrame de test avec des données connues.
-    Structure basée sur un export Jira ticket par ticket.
+    Create a dataframe with known values.
+    Structure based on a jira tickets export
     """
     return pd.DataFrame({
         'Issue key': ['SF-1', 'SF-2', 'SF-3', 'SF-4', 'SF-5', 'SF-6'],

@@ -10,9 +10,9 @@ def load_config(config_path='config.yml'):
 
 def calculate_completion_rate(df_issues, cols):
     """
-    Calcule le taux de complétion par sprint.
+    Calculate completion rate per sprint
     Completion Rate = tickets Done / tickets total * 100.
-    Retourne un DataFrame avec sprint et completion_rate.
+    Return a datarame with 2 columns: sprint and completion_rate.
     """
     total = df_issues.groupby(cols['sprint']).size().reset_index(name='total')
     done = df_issues[df_issues[cols['status']] == cols['status_done_value']]\
@@ -27,14 +27,14 @@ def calculate_completion_rate(df_issues, cols):
 
 def calculate_average_completion_rate(completion_df):
     """
-    Calcule le taux de complétion moyen.
+    Calculate average completion rate
     """
     return completion_df['completion_rate'].mean()
 
 
 def plot_completion_rate(completion_df, avg_completion):
     """
-    Génère et sauvegarde le graphique du completion rate.
+    Create et save the completion rate chart
     """
     fig, ax = plt.subplots(figsize=(12, 6))
     ax.bar(completion_df['sprint'], completion_df['completion_rate'], color='mediumpurple')

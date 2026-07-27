@@ -9,9 +9,9 @@ def load_config(config_path='config.yml'):
     
 def calculate_lead_time_exact(df_issues, cols):
     """
-    Calcul exact du Lead Time par ticket.
-    Nécessite les colonnes created et resolved dans le dataset.
-    Lead Time = date de résolution - date de création du ticket.
+    Calculate the exact lead time per ticket
+    For the calculation you the date in the columns created and resolved are needed
+    Lead Time = resolution date - creation date
     """
     df = df_issues.copy()
     df[cols['created']] = pd.to_datetime(df[cols['created']], format='mixed', dayfirst=True)

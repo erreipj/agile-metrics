@@ -9,9 +9,9 @@ def load_config(config_path='config.yml'):
     
 def calculate_throughput(df_issues, cols, sprint_config):
     """
-    Calcule le throughput par sprint.
-    Throughput = tickets Done par sprint / durée du sprint en semaines.
-    Retourne un DataFrame avec sprint et throughput.
+    Calculate the throughput per sprint
+    Throughput = tickets Done per sprint / sprint length in weeks.
+    Return a dataframe with two columns: sprint and throughput
     """
     sprint_length_days = sprint_config['sprint_length_days']
 

@@ -20,8 +20,8 @@ from src.jira_client import get_issues, issues_to_dataframe
 
 def load_data(config):
     """
-    Charge les données depuis la source configurée (csv ou jira).
-    Retourne df_sprints et df_issues.
+    Load the data depending on what's configure in config.yml (csv or jira)
+    Return df_issues.
     """
     datasource = config.get('datasource', 'csv')
 
@@ -42,8 +42,8 @@ def load_data(config):
 
 def create_output_folder():
     """
-    Crée un dossier de sortie daté sous reports/YYYYMMDD.
-    Retourne le chemin du dossier créé.
+    Create a timestamped folder in /reports: reports/YYYYMMDDHHMMSS
+    Return the path of the created folder
     """
     date_str = datetime.now().strftime('%Y%m%d_%H%M%S')
     folder = os.path.join('reports', date_str)
@@ -53,7 +53,7 @@ def create_output_folder():
 
 def save_chart(fig, folder, filename):
     """
-    Sauvegarde un graphique dans le dossier de sortie.
+    Save a chart in the created folder
     """
     path = os.path.join(folder, filename)
     fig.savefig(path)

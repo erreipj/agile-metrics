@@ -11,7 +11,7 @@ from src.throughput import calculate_throughput
 
 def calculate_monte_carlo(df_issues, cols, mc_config, sprint_config):
     """
-    Simulation Monte Carlo basée sur le throughput historique.
+    Monte Carlo simulation Monte Carlo based on the throughput
     """
     # Calcul du throughput historique depuis df_issues
     df_throughput = calculate_throughput(df_issues, cols, sprint_config)

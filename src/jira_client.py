@@ -11,14 +11,14 @@ JIRA_API_TOKEN = os.getenv('JIRA_API_TOKEN')
 
 
 def get_auth():
-    """Retourne le tuple d'authentification Basic Auth."""
+    """Return authentification tuple"""
     return (JIRA_EMAIL, JIRA_API_TOKEN)
 
 
 def test_connection():
     """
-    Teste la connexion à l'API Jira.
-    Retourne les infos du projet SCRUM si la connexion est OK.
+    Test Jira API connexion
+    Return project information if the connexion succeeded
     """
     url = f"{JIRA_URL}/rest/api/3/project/SF"
     response = requests.get(url, auth=get_auth())
@@ -71,7 +71,7 @@ def get_issues(project_key='SF'):
 
 def issues_to_dataframe(issues):
     """
-    Convertit la liste de tickets Jira en DataFrame pandas.
+    Convert the list of Jira tickets into pandas dataframe
     """
     import pandas as pd
 

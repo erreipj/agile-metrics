@@ -22,7 +22,7 @@ COLS_WITH_IN_PROGRESS = {
 
 def make_issues_df_with_in_progress():
     """
-    DataFrame de test avec la colonne InProgressDate.
+    DataFrame with the column InProgressDate populated.
     """
     return pd.DataFrame({
         'Status': ['Done', 'Done', 'Done', 'In Progress', 'Testing', 'Done'],
@@ -48,21 +48,21 @@ def make_issues_df_with_in_progress():
 
 
 def test_cycle_time_returns_none_without_in_progress_date():
-    """Vérifie que la fonction retourne None si in_progress_date n'est pas configuré."""
+    """Check that function returns None if in_progress_date is not configured"""
     df = make_issues_df()
     result = calculate_cycle_time(df, COLS_WITHOUT_IN_PROGRESS)
     assert result is None
 
 
 def test_cycle_time_columns():
-    """Vérifie que le DataFrame retourné a les bonnes colonnes."""
+    """Check that the dataframe has the right columns"""
     df = make_issues_df_with_in_progress()
     result = calculate_cycle_time(df, COLS_WITH_IN_PROGRESS)
     assert list(result.columns) == ['sprint', 'cycle_time']
 
 
 def test_cycle_time_values():
-    """Vérifie que les valeurs de cycle_time sont correctes."""
+    """Check that the dataframe has the good values"""
     df = make_issues_df_with_in_progress()
     result = calculate_cycle_time(df, COLS_WITH_IN_PROGRESS)
     # Sprint 0 : (16 + 16 + 16) / 3 = 16.0 jours
@@ -71,21 +71,21 @@ def test_cycle_time_values():
 
 
 def test_cycle_time_row_count():
-    """Vérifie que le nombre de lignes correspond aux sprints ayant des tickets Done."""
+    """Check that the dataframe has the number of rows with sprints with done ticket."""
     df = make_issues_df_with_in_progress()
     result = calculate_cycle_time(df, COLS_WITH_IN_PROGRESS)
     assert len(result) == 2
 
 
 def test_cycle_time_only_done():
-    """Vérifie que seuls les tickets Done sont pris en compte."""
+    """Check that only done tickets are taken into account"""
     df = make_issues_df_with_in_progress()
     result = calculate_cycle_time(df, COLS_WITH_IN_PROGRESS)
     assert len(result) == 2
 
 
 def test_calculate_average_cycle_time():
-    """Vérifie que la moyenne est correcte."""
+    """Check the value of average"""
     df = make_issues_df_with_in_progress()
     cycle_time = calculate_cycle_time(df, COLS_WITH_IN_PROGRESS)
     avg = calculate_average_cycle_time(cycle_time)
@@ -93,7 +93,7 @@ def test_calculate_average_cycle_time():
 
 
 def test_cycle_time_empty_df():
-    """Vérifie le comportement avec un DataFrame vide."""
+    """Check the behavior with empty data"""
     df = pd.DataFrame({
         'Status': [],
         'Sprint': [],

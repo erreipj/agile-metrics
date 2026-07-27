@@ -21,28 +21,28 @@ SPRINT_CONFIG = {
 
 
 def test_monte_carlo_returns_array():
-    """Vérifie que le résultat est bien un array numpy."""
+    """Check that the result is an array numpy."""
     df = make_issues_df()
     result = calculate_monte_carlo(df, COLS, MC_CONFIG, SPRINT_CONFIG)
     assert isinstance(result, np.ndarray)
 
 
 def test_monte_carlo_correct_number_of_simulations():
-    """Vérifie que le nombre de simulations correspond à la config."""
+    """Check that the number of simulations matches the config"""
     df = make_issues_df()
     result = calculate_monte_carlo(df, COLS, MC_CONFIG, SPRINT_CONFIG)
     assert len(result) == MC_CONFIG['simulations']
 
 
 def test_monte_carlo_positive_sprints():
-    """Vérifie que toutes les simulations donnent un nombre de sprints positif."""
+    """Check that the number of simulations is always a positive number"""
     df = make_issues_df()
     result = calculate_monte_carlo(df, COLS, MC_CONFIG, SPRINT_CONFIG)
     assert all(result > 0)
 
 
 def test_monte_carlo_seed_reproducibility():
-    """Vérifie que le résultat est reproductible avec une graine fixe."""
+    """Check the reprodctiblity wih a same seed"""
     df = make_issues_df()
     np.random.seed(42)
     result1 = calculate_monte_carlo(df, COLS, MC_CONFIG, SPRINT_CONFIG)
@@ -52,7 +52,7 @@ def test_monte_carlo_seed_reproducibility():
 
 
 def test_percentile_order():
-    """Vérifie que p50 <= p85 <= p95."""
+    """Check that p50 <= p85 <= p95."""
     df = make_issues_df()
     result = calculate_monte_carlo(df, COLS, MC_CONFIG, SPRINT_CONFIG)
     p50, p85, p95 = calculate_percentile(result)
@@ -60,7 +60,7 @@ def test_percentile_order():
 
 
 def test_percentile_positive_values():
-    """Vérifie que tous les percentiles sont positifs."""
+    """Check that all percentiles are positive"""
     df = make_issues_df()
     result = calculate_monte_carlo(df, COLS, MC_CONFIG, SPRINT_CONFIG)
     p50, p85, p95 = calculate_percentile(result)
@@ -70,7 +70,7 @@ def test_percentile_positive_values():
 
 
 def test_percentile_returns_integers():
-    """Vérifie que les percentiles sont des entiers."""
+    """Check that percentiles are integer"""
     df = make_issues_df()
     result = calculate_monte_carlo(df, COLS, MC_CONFIG, SPRINT_CONFIG)
     p50, p85, p95 = calculate_percentile(result)
@@ -80,7 +80,7 @@ def test_percentile_returns_integers():
 
 
 def test_percentile_known_values():
-    """Vérifie les percentiles sur un array connu."""
+    """Check percentiles values for a known array"""
     sprints_needed = np.array([1, 2, 2, 3, 3, 3, 4, 4, 5, 10])
     p50, p85, p95 = calculate_percentile(sprints_needed)
     assert p50 == 3
