@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Agile Metrics Report</title>
+</head>
+<body>
+
+    <header>
+        <h1>AGILE METRICS REPORT</h1>
+        <p class="generated">Generated: {{ generated_at }}</p>
+    </header>
+
+    <section class="metric">
+        <h2>Velocity</h2>
+        <p class="value">{{ "%.1f"|format(results.velocity_avg) }} pts</p>
+        <img src="velocity.png" alt="Velocity chart">
+    </section>
+
+    <section class="metric">
+        <h2>Cycle Time</h2>
+        {% if results.cycle_time_avg is not none %}
+            <p class="value">{{ "%.1f"|format(results.cycle_time_avg) }} jours</p>
+            <img src="cycle_time.png" alt="Cycle Time chart">
+        {% else %}
+            <p class="value not-computed">Non calculé (in_progress_date non configuré)</p>
+        {% endif %}
+    </section>
+
+    <section class="metric">
+        <h2>Lead Time</h2>
+        <p class="value">{{ "%.1f"|format(results.lead_time_avg) }} jours</p>
+        <img src="lead_time.png" alt="Lead Time chart">
+    </section>
+
+    <section class="metric">
+        <h2>Completion Rate</h2>
+        <p class="value">{{ "%.1f"|format(results.completion_rate_avg) }}%</p>
+        <img src="completion_rate.png" alt="Completion Rate chart">
+    </section>
+
+    <section class="metric">
+        <h2>WIP</h2>
+        <p class="value">{{ "%.1f"|format(results.wip_avg) }} tickets</p>
+        <img src="work_in_progress.png" alt="WIP chart">
+    </section>
+
+    <section class="metric">
+        <h2>Throughput</h2>
+        <p class="value">{{ "%.1f"|format(results.throughput_avg) }} tickets/semaine</p>
+        <img src="throughput.png" alt="Throughput chart">
+    </section>
+
+    <section class="metric monte-carlo">
+        <h2>Monte Carlo ({{ results.backlog_size }} tickets)</h2>
+        <ul class="percentiles">
+            <li><strong>50%</strong> de chances en {{ results.monte_carlo_p50 }} sprints ou moins</li>
+            <li><strong>85%</strong> de chances en {{ results.monte_carlo_p85 }} sprints ou moins</li>
+            <li><strong>95%</strong> de chances en {{ results.monte_carlo_p95 }} sprints ou moins</li>
+        </ul>
+        <img src="monte_carlo.png" alt="Monte Carlo distribution chart">
+    </section>
+
+</body>
+</html>

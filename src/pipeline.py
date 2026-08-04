@@ -15,6 +15,7 @@ from src.work_in_progress import work_in_progress, avg_work_in_progress
 from src.throughput import calculate_throughput, avg_throughput
 from src.monte_carlo import calculate_monte_carlo, calculate_percentile
 from src.jira_client import get_issues, issues_to_dataframe
+from src.generate_pdf import generate_pdf
 
 
 
@@ -174,14 +175,14 @@ def run_pipeline(config):
     results['monte_carlo_p50'] = p50
     results['monte_carlo_p85'] = p85
     results['monte_carlo_p95'] = p95
-    backlog_size = mc_config['backlog_size']
+    results['backlog_size'] = mc_config['backlog_size']
     fig, ax = plt.subplots(figsize=(12, 6))
     ax.hist(sprints_needed, bins=range(min(sprints_needed), max(sprints_needed) + 1),
             color='steelblue', edgecolor='white', alpha=0.8)
     ax.axvline(x=p50, color='green', linestyle='--', label=f'50% → {p50} sprints')
     ax.axvline(x=p85, color='orange', linestyle='--', label=f'85% → {p85} sprints')
     ax.axvline(x=p95, color='red', linestyle='--', label=f'95% → {p95} sprints')
-    ax.set_title(f'Monte Carlo — {backlog_size} tickets')
+    ax.set_title(f'Monte Carlo — {results["backlog_size"]} tickets')
     ax.set_xlabel('Nombre de sprints')
     ax.set_ylabel('Nombre de simulations')
     ax.legend()
@@ -200,16 +201,20 @@ def run_pipeline(config):
             f.write(f"Cycle Time moyen         : {results['cycle_time_avg']:.1f} jours\n")
         else:
             f.write(f"Cycle Time moyen         : Non calculé (in_progress_date non configuré)\n")
-            f.write(f"Lead Time moyen          : {results['lead_time_avg']:.1f} jours\n")
-            f.write(f"Completion Rate moyen    : {results['completion_rate_avg']:.1f}%\n")
-            f.write(f"WIP moyen                : {results['wip_avg']:.1f} tickets\n")
-            f.write(f"Throughput moyen         : {results['throughput_avg']:.1f} tickets/semaine\n")
-            f.write(f"\nMonte Carlo ({backlog_size} tickets) :\n")
-            f.write(f"  50% de chances en {p50} sprints ou moins\n")
-            f.write(f"  85% de chances en {p85} sprints ou moins\n")
-            f.write(f"  95% de chances en {p95} sprints ou moins\n")
+        f.write(f"Lead Time moyen          : {results['lead_time_avg']:.1f} jours\n")
+        f.write(f"Completion Rate moyen    : {results['completion_rate_avg']:.1f}%\n")
+        f.write(f"WIP moyen                : {results['wip_avg']:.1f} tickets\n")
+        f.write(f"Throughput moyen         : {results['throughput_avg']:.1f} tickets/semaine\n")
+        f.write(f"\nMonte Carlo ({results['backlog_size']} tickets) :\n")
+        f.write(f"  50% de chances en {results['monte_carlo_p50']} sprints ou moins\n")
+        f.write(f"  85% de chances en {results['monte_carlo_p85']} sprints ou moins\n")
+        f.write(f"  95% de chances en {results['monte_carlo_p95']} sprints ou moins\n")
 
     print(f"Rapport texte sauvegardé : {report_path}")
+
+    # --- Rapport PDF ---
+    generate_pdf(results, folder)
+
     return results
 
 
