@@ -99,6 +99,29 @@ The `columns` section maps generic key names used in the code to the actual colu
 
 ---
 
+## Run with Docker
+
+The project can be built and run in a container, without installing Python or any dependencies locally.
+
+### Build the image
+
+```
+docker build -t agile-metrics .
+```
+
+### Run the container
+
+```
+docker run --env-file .env -v ${PWD}/reports:/apps/agile-metrics/reports agile-metrics
+```
+
+- `--env-file .env` injects your Jira credentials into the container at runtime — the `.env` file itself is never copied into the image (see `.dockerignore`).
+- `-v ${PWD}/reports:/apps/agile-metrics/reports` mounts your local `reports/` folder into the container, so the generated report (`report.txt` and `report.pdf`) persists on your machine after the container exits, in a dated subfolder.
+
+> Rebuild the image (`docker build`) after any code change. A container always runs the code exactly as it was at build time, not your current working directory.
+
+---
+
 ## Tech stack
 
 - Python 3.x
@@ -107,7 +130,10 @@ The `columns` section maps generic key names used in the code to the actual colu
 - numpy
 - pyyaml
 - requests
-- pytho-dotenv
+- python-dotenv
+- jinja2 (PDF templating)
+- weasyprint (PDF export)
+- Docker
 
 ---
 
@@ -123,6 +149,7 @@ agile-metrics/
 │   ├── completion_rate.py
 │   ├── cycle_time.py
 │   ├── generate_fake_jira.py
+│   ├── generate_pdf.py
 │   ├── jira_client.py
 │   ├── lead_time.py
 │   ├── monte_carlo.py
@@ -130,6 +157,9 @@ agile-metrics/
 │   ├── throughput.py
 │   ├── velocity.py
 │   └── work_in_progress.py
+├── templates/           # Jinja2 template for the PDF report
+│   ├── report.html
+│   └── report.css
 ├── tests/                # Unit tests
 │   ├── __init__.py
 │   ├── fixtures.py
@@ -142,6 +172,8 @@ agile-metrics/
 │   └── test_work_in_progress.py
 ├── config.yml          # Dataset configuration
 ├── requirements.txt
+├── Dockerfile
+├── .dockerignore
 └── README.md
 ```
 
@@ -156,7 +188,7 @@ agile-metrics/
 - [x] Work In Progress
 - [x] Throughput
 - [x] Monte Carlo Forecasting
-- [ ] Dockerization
+- [x] Dockerization
 - [X] Unit testing
 - [X] Jira API integration
 
